@@ -6,8 +6,6 @@
 - **多客户端原生直连**：一键同步 `agent-ops` + `architect` / `builder` / `reviewer` 四套技能到 Claude Code、Codex 与 Antigravity，三端共享队列与配置。
 - **零宿主开箱即用**：不强依赖任何调度平台，单机装任意 1–3 家引擎 CLI 即可直接开干；若本机装有 Orca，则自动解锁高级集群编排与空闲唤醒。
 
-![agent-ops 多引擎协作与全自动闭环全景流程图](./docs/architecture.svg)
-
 ---
 
 ## 1 分钟快速开干
