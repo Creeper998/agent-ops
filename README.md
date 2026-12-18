@@ -6,19 +6,21 @@
 - **多客户端原生直连**：一键同步 `agent-ops` + `architect` / `builder` / `reviewer` 四套技能到 Claude Code、Codex 与 Antigravity，三端共享队列与配置。
 - **零宿主开箱即用**：不强依赖任何调度平台，单机装任意 1–3 家引擎 CLI 即可直接开干；若本机装有 Orca，则自动解锁高级集群编排与空闲唤醒。
 
+![agent-ops 多引擎协作与全自动闭环全景流程图](./docs/architecture.svg)
+
 ---
 
 ## 1 分钟快速开干
 
-### 第 1 步：安装 CLI
+### 第 1 步：一键安装 CLI
 
 ```bash
-# 方式 A（推荐）：使用 uv / pipx 安装
-uv tool install --editable .
-# 或：pipx install --editable .
+# 方式 A（最快，无需手动 clone）：使用 uv 直接安装
+uv tool install git+https://github.com/shadowtoken/agent-ops.git
 
-# 方式 B：一键脚本（自动检测 uv / pipx / Python 3.11+）
-./install.sh
+# 方式 B：克隆后运行一键安装脚本（自动检测 uv / pipx / Python 3.11+）
+git clone https://github.com/shadowtoken/agent-ops.git
+cd agent-ops && ./install.sh
 ```
 
 ### 第 2 步：初始化你的工作区并打通三端客户端

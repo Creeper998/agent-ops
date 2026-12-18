@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1290" width="1600" height="1290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020" />
+      <stop offset="100%" stop-color="#10182b" />
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="1290" fill="url(#bgGrad)" rx="16" />
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="28" y="20" width="1544" height="72" rx="12" fill="url(#headerGrad)" stroke="#334155" stroke-width="1.5" />
+  <text x="52" y="52" fill="#f8fafc" font-size="24" font-weight="700">agent-ops · 多引擎协作与全自动闭环全景流程图</text>
+  <text x="52" y="76" fill="#94a3b8" font-size="13.5">纯 Python 3.11+ 标准库（零外部依赖 · 启动 &lt;50ms） · 原生直连 Claude Code / Codex CLI / Antigravity · 零宿主默认开箱 + 可选 Orca 集群增强</text>
+
+  <!-- Header Badges -->
+  <rect x="1165" y="38" width="122" height="30" rx="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="1226" y="58" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="600">0-Token 控制面</text>
+  <rect x="1300" y="38" width="124" height="30" rx="15" fill="#0f172a" stroke="#a78bfa" stroke-width="1.2" />
+  <text x="1362" y="58" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="600">异构写审隔离</text>
+  <rect x="1437" y="38" width="118" height="30" rx="15" fill="#0f172a" stroke="#34d399" stroke-width="1.2" />
+  <text x="1496" y="58" text-anchor="middle" fill="#34d399" font-size="13" font-weight="600">Bounded RSI</text>
+
+  <!-- ==================== LANE 1: INSTALL & MULTI-CLIENT ENTRY ==================== -->
+  <rect x="28" y="108" width="1544" height="162" rx="12" fill="#111827" stroke="#1e3a5f" stroke-width="1.5" />
+  <rect x="44" y="120" width="24" height="24" rx="12" fill="#38bdf8" />
+  <text x="56" y="137" text-anchor="middle" fill="#0b1020" font-size="13" font-weight="700">1</text>
+  <text x="78" y="137" fill="#e2e8f0" font-size="16" font-weight="700">一键安装与三端客户端统一接入层（一次初始化，Claude / Codex / Antigravity 共享队列与技能）</text>
+
+  <!-- 1.1 Install -->
+  <rect x="44" y="156" width="315" height="98" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="60" y="180" fill="#38bdf8" font-size="14" font-weight="700">1.1 一键安装 CLI</text>
+  <text x="60" y="202" fill="#cbd5e1" font-size="12.5" font-family="monospace">./install.sh</text>
+  <text x="60" y="221" fill="#cbd5e1" font-size="12.5" font-family="monospace">uv tool install --editable .</text>
+  <text x="60" y="241" fill="#94a3b8" font-size="12">自动校验 Python &gt;= 3.11 并写入全局 PATH</text>
+
+  <!-- Arrow 1.1 -> 1.2 -->
+  <line x1="359" y1="205" x2="397" y2="205" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+  <!-- 1.2 Init -->
+  <rect x="400" y="156" width="355" height="98" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="416" y="180" fill="#38bdf8" font-size="14" font-weight="700">1.2 工作区初始化（只补缺，不覆盖）</text>
+  <text x="416" y="202" fill="#cbd5e1" font-size="12.5" font-family="monospace">agent-ops init --link-global-skills</text>
+  <text x="416" y="222" fill="#94a3b8" font-size="12">落盘：config/agent-routing.json · review-checklist.md</text>
+  <text x="416" y="241" fill="#94a3b8" font-size="12">落盘：AGENTS.md（+ CLAUDE.md 软链）· .local/</text>
+
+  <!-- Arrow 1.2 -> 1.3 -->
+  <line x1="755" y1="205" x2="793" y2="205" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+  <!-- 1.3 Global Skills -->
+  <rect x="796" y="156" width="340" height="98" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="812" y="180" fill="#38bdf8" font-size="14" font-weight="700">1.3 四套全局协同技能（~/.agents/skills/）</text>
+  <rect x="812" y="194" width="84" height="24" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+  <text x="854" y="210" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="monospace">agent-ops</text>
+  <rect x="904" y="194" width="76" height="24" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <text x="942" y="210" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="monospace">architect</text>
+  <rect x="988" y="194" width="64" height="24" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <text x="1020" y="210" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="monospace">builder</text>
+  <rect x="1060" y="194" width="66" height="24" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <text x="1093" y="210" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="monospace">reviewer</text>
+  <text x="812" y="241" fill="#94a3b8" font-size="12">同步软链至本机已安装的各客户端全局 skills 目录</text>
+
+  <!-- Arrow 1.3 -> 1.4 -->
+  <line x1="1136" y1="205" x2="1174" y2="205" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+  <!-- 1.4 Three Clients -->
+  <rect x="1177" y="156" width="379" height="98" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3" />
+  <text x="1193" y="180" fill="#f8fafc" font-size="14" font-weight="700">1.4 三大客户端原生直连（任意组合）</text>
+  <text x="1193" y="203" fill="#cbd5e1" font-size="12.5">• <tspan font-weight="600" fill="#38bdf8">Claude Code</tspan>：~/.claude/skills/ + CLAUDE.md</text>
+  <text x="1193" y="222" fill="#cbd5e1" font-size="12.5">• <tspan font-weight="600" fill="#34d399">Codex CLI</tspan>：~/.codex/skills/ + AGENTS.md</text>
+  <text x="1193" y="241" fill="#cbd5e1" font-size="12.5">• <tspan font-weight="600" fill="#a78bfa">Antigravity</tspan>：~/.gemini/config/skills/ + AGENTS.md</text>
+
+  <!-- Connector Lane 1 -> Lane 2 -->
+  <line x1="800" y1="270" x2="800" y2="299" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)" />
+  <text x="814" y="290" fill="#94a3b8" font-size="12.5" font-family="monospace">agent-ops doctor / brief / quota / queue / dispatch</text>
+
+  <!-- ==================== LANE 2: 0-TOKEN CONTROL PLANE ==================== -->
+  <rect x="28" y="302" width="1544" height="214" rx="12" fill="#111827" stroke="#1e3a5f" stroke-width="1.5" />
+  <rect x="44" y="314" width="24" height="24" rx="12" fill="#34d399" />
+  <text x="56" y="331" text-anchor="middle" fill="#0b1020" font-size="13" font-weight="700">2</text>
+  <text x="78" y="331" fill="#e2e8f0" font-size="16" font-weight="700">0-Token 控制面：零配置仓发现、三引擎实时额度路由与跨会话互斥队列</text>
+
+  <!-- 2.1 Paths & Discovery -->
+  <rect x="44" y="350" width="465" height="150" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="60" y="374" fill="#34d399" font-size="14" font-weight="700">2.1 零配置工作区与仓库发现（paths.py）</text>
+  <text x="60" y="397" fill="#cbd5e1" font-size="12.5">• 定位优先级：--workspace &gt; $AGENT_OPS_WORKSPACE &gt; 向上查</text>
+  <text x="60" y="415" fill="#cbd5e1" font-size="12.5">  config/agent-routing.json（自动跳过包自身防劫持）&gt; 包父目录</text>
+  <text x="60" y="436" fill="#cbd5e1" font-size="12.5">• pilot_repos=[] 时：自动扫描 1–2 层 Git 仓，零子进程解析</text>
+  <text x="60" y="454" fill="#cbd5e1" font-size="12.5">  .git/config 提取 github.com origin（供 24h CI 巡检）</text>
+  <text x="60" y="478" fill="#94a3b8" font-size="12">安全护栏：拒绝软链 .git / FIFO 阻塞，文件读取限流 256 KiB</text>
+
+  <!-- Arrow 2.1 -> 2.2 -->
+  <line x1="509" y1="425" x2="541" y2="425" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <!-- 2.2 Quota & 7-Combo Routing -->
+  <rect x="544" y="350" width="510" height="150" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="560" y="374" fill="#34d399" font-size="14" font-weight="700">2.2 实时额度探测与 7 组合动态路由（agent-ops quota）</text>
+  <text x="560" y="397" fill="#cbd5e1" font-size="12.5">• 零凭据探测三家剩余额度 + 叠加 .local/agent-quota-cooldown.json</text>
+  <text x="560" y="417" fill="#cbd5e1" font-size="12.5">• 阈值：<tspan fill="#34d399" font-weight="600">GREEN ≥25%</tspan> ｜ <tspan fill="#fbbf24" font-weight="600">YELLOW 10–25%</tspan> ｜ <tspan fill="#f87171" font-weight="600">RED &lt;10%</tspan></text>
+  <text x="560" y="438" fill="#cbd5e1" font-size="12.5">• 自动拓扑：3-alive（最佳写审分离）→ 2-alive（缺一自动补位）</text>
+  <text x="560" y="456" fill="#cbd5e1" font-size="12.5">  → 1-alive（绿灯单并发 / 黄灯冻结编码）→ 0-alive（全红停机）</text>
+  <text x="560" y="478" fill="#94a3b8" font-size="12">槽位：T1 总控 · T2/T3 编码 · T4/T5 异厂盲审 · T6 调研 · T7 巡检</text>
+
+  <!-- Arrow 2.2 -> 2.3 -->
+  <line x1="1054" y1="425" x2="1086" y2="425" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+  <!-- 2.3 Queue & Brief -->
+  <rect x="1089" y="350" width="467" height="150" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="1105" y="374" fill="#34d399" font-size="14" font-weight="700">2.3 跨会话队列互斥锁与开局态势卡（queue / brief）</text>
+  <text x="1105" y="397" fill="#cbd5e1" font-size="12.5">• 持久化：.local/task-queue.jsonl + flock 原子写（fsync + replace）</text>
+  <text x="1105" y="417" fill="#cbd5e1" font-size="12.5">• 串行锁：serial_group 保证同一仓库任意时刻最多 1 个编码 Worker</text>
+  <text x="1105" y="438" fill="#cbd5e1" font-size="12.5">• 状态机：queued → running → done / blocked / cancelled</text>
+  <text x="1105" y="458" fill="#cbd5e1" font-size="12.5">• 开局卡：agent-ops brief 一屏汇总队列/额度/脏仓/健康（~500 Token）</text>
+  <text x="1105" y="478" fill="#94a3b8" font-size="12">跨客户端互通：Antigravity 建单 → Codex 编码 → Claude 盲审</text>
+
+  <!-- Connector Lane 2 -> Lane 3 (Dual Mode Fork) -->
+  <path d="M 800 516 L 800 532 L 420 532 L 420 550" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)" />
+  <path d="M 800 516 L 800 532 L 1180 532 L 1180 550" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrowPurple)" />
+  <text x="436" y="528" fill="#38bdf8" font-size="12.5" font-weight="600">默认路径 A：零宿主单机直跑</text>
+  <text x="1196" y="528" fill="#a78bfa" font-size="12.5" font-weight="600">增强路径 B：本机已装 Orca 时自动解锁</text>
+
+  <!-- ==================== LANE 3: EXECUTION & HETEROGENEOUS REVIEW LOOP ==================== -->
+  <rect x="28" y="553" width="1544" height="398" rx="12" fill="#111827" stroke="#3b2f63" stroke-width="1.5" />
+  <rect x="44" y="565" width="24" height="24" rx="12" fill="#a78bfa" />
+  <text x="56" y="582" text-anchor="middle" fill="#0b1020" font-size="13" font-weight="700">3</text>
+  <text x="78" y="582" fill="#e2e8f0" font-size="16" font-weight="700">双模式调度与三角色异构写审闭环（薄信封入 · 四行回执出 · 写手≠审者 · 双轮熔断）</text>
+
+  <!-- Dual Mode Top Boxes -->
+  <rect x="44" y="600" width="740" height="72" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="60" y="623" fill="#38bdf8" font-size="14" font-weight="700">路径 A｜零宿主单机全自动（agent-ops dispatch --repo ./web --task "..." --review）</text>
+  <text x="60" y="644" fill="#cbd5e1" font-size="12.5">按实时额度自动调原生无头 CLI（claude -p / codex exec --full-auto / agy -p），编码完成自动触发 review-diff --exclude 写手。</text>
+  <text x="60" y="662" fill="#94a3b8" font-size="12">零宿主依赖 · 装 1–3 家引擎均可开箱即用 · 支持 --print-only 预演与 --spec 规格书注入</text>
+
+  <rect x="816" y="600" width="740" height="72" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="832" y="623" fill="#a78bfa" font-size="14" font-weight="700">路径 B｜Orca 集群编排（queue add --notify → AI Leader → 独立 worktree 并发）</text>
+  <text x="832" y="644" fill="#cbd5e1" font-size="12.5">fail-closed 空闲唤醒 → dispatch-spec → orca task-create → link-task → worker-start → attach 核验 → review-result 不可覆写回执。</text>
+  <text x="832" y="662" fill="#94a3b8" font-size="12">支持单任务请求级 Token 精准对账（codex turn_id / response_id 去重）与受管 worktree 生命周期销账</text>
+
+  <!-- Arrows down into 3-Role Pipeline -->
+  <line x1="420" y1="672" x2="420" y2="695" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+  <line x1="1180" y1="672" x2="1180" y2="695" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arrowPurple)" />
+
+  <!-- Role 1: Architect -->
+  <rect x="44" y="698" width="465" height="120" rx="10" fill="#161f33" stroke="#475569" stroke-width="1.3" />
+  <text x="60" y="722" fill="#f8fafc" font-size="14.5" font-weight="700">① Architect 勘探与切片（T1 / T6）</text>
+  <text x="60" y="744" fill="#cbd5e1" font-size="12.5">• 只读摸清入口、类型定义与现有单测，禁凭空臆测</text>
+  <text x="60" y="763" fill="#cbd5e1" font-size="12.5">• 大任务切分为可独立测绿提交的薄里程碑</text>
+  <text x="60" y="782" fill="#cbd5e1" font-size="12.5">• 落盘 1 页可机检验收契约 <tspan font-family="monospace" fill="#38bdf8">DONE.md</tspan>（含精确验证命令）</text>
+  <text x="60" y="804" fill="#94a3b8" font-size="12">隔离原则：勘探过程噪音绝不带入后续编码会话</text>
+
+  <!-- Arrow Architect -> Builder -->
+  <line x1="509" y1="758" x2="541" y2="758" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <text x="514" y="748" fill="#94a3b8" font-size="11">薄信封</text>
+
+  <!-- Role 2: Builder -->
+  <rect x="544" y="698" width="510" height="120" rx="10" fill="#161f33" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="560" y="722" fill="#38bdf8" font-size="14.5" font-weight="700">② Builder 编码与自测（T2 / T3 · 写手引擎 A）</text>
+  <text x="560" y="744" fill="#cbd5e1" font-size="12.5">• 接收 300–800 字薄信封；单会话锁死模型吃满 Prompt Cache</text>
+  <text x="560" y="763" fill="#cbd5e1" font-size="12.5">• 编码循环跑秒级增量检查；收口跑完 lint / typecheck / 单测</text>
+  <text x="560" y="782" fill="#cbd5e1" font-size="12.5">• 显式 <tspan font-family="monospace" fill="#38bdf8">git add &lt;改动文件&gt;</tspan>（严禁 git add -A / .）</text>
+  <text x="560" y="804" fill="#94a3b8" font-size="12">收口输出：仅返 4 行事实回执（版本 / 取舍 / 实测 / 未决项）</text>
+
+  <!-- Arrow Builder -> Reviewer -->
+  <line x1="1054" y1="758" x2="1086" y2="758" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)" />
+  <text x="1057" y="748" fill="#94a3b8" font-size="11">git diff</text>
+
+  <!-- Role 3: Reviewer -->
+  <rect x="1089" y="698" width="467" height="120" rx="10" fill="#161f33" stroke="#a78bfa" stroke-width="1.4" />
+  <text x="1105" y="722" fill="#a78bfa" font-size="14.5" font-weight="700">③ Reviewer 独立只读盲审（T4 / T5 · 异厂引擎 B）</text>
+  <text x="1105" y="744" fill="#cbd5e1" font-size="12.5">• 干净新会话 <tspan font-family="monospace" fill="#a78bfa">review-diff --exclude A</tspan>（写手 ≠ 审者）</text>
+  <text x="1105" y="763" fill="#cbd5e1" font-size="12.5">• 严格只读：仅喂静态清单 + DONE.md + git diff，不看写手结论</text>
+  <text x="1105" y="782" fill="#cbd5e1" font-size="12.5">• 按“高 / 中 / 低”分级输出 <tspan font-family="monospace">file:line</tspan>、触发场景与最小修复</text>
+  <text x="1105" y="804" fill="#94a3b8" font-size="12">绝不替写手打补丁；零阻塞缺陷则明确签发 Pass 结论</text>
+
+  <!-- Decision Gate Branches (3 outcomes) -->
+  <!-- Pass (Green) -->
+  <rect x="44" y="846" width="465" height="86" rx="10" fill="#0c241d" stroke="#34d399" stroke-width="1.4" />
+  <text x="60" y="870" fill="#34d399" font-size="14" font-weight="700">✓ 门禁通过（L1 绿灯直行 · 自动收口）</text>
+  <text x="60" y="892" fill="#cbd5e1" font-size="12.5">高/中危缺陷 = 0 → 执行 <tspan font-family="monospace" fill="#34d399">queue done [--quality-stdin]</tspan></text>
+  <text x="60" y="912" fill="#94a3b8" font-size="12">封存交付事实与 Token 汇总，自动释放同仓锁并消费下一工单</text>
+
+  <!-- Rework Loop (Amber) -->
+  <rect x="544" y="846" width="510" height="86" rx="10" fill="#271c0c" stroke="#fbbf24" stroke-width="1.4" />
+  <text x="560" y="870" fill="#fbbf24" font-size="14" font-weight="700">↺ 检出高/中危缺陷（第 1 轮返工闭环）</text>
+  <text x="560" y="892" fill="#cbd5e1" font-size="12.5">记录 <tspan font-family="monospace" fill="#fbbf24">rsi record --defect-stdin</tspan> → 带精确 file:line 退回 Builder</text>
+  <text x="560" y="912" fill="#94a3b8" font-size="12">进入 defect-fix 整改并重跑增量自测，完成后再次进入异厂复审</text>
+
+  <!-- Rework Loop Arrow back to Builder -->
+  <path d="M 799 846 L 799 821" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowAmber)" />
+
+  <!-- Circuit Breaker L2 (Red) -->
+  <rect x="1089" y="846" width="467" height="86" rx="10" fill="#2a1215" stroke="#f87171" stroke-width="1.4" />
+  <text x="1105" y="870" fill="#f87171" font-size="14" font-weight="700">⛔ 触发 L2 红线熔断（必停人工拍板）</text>
+  <text x="1105" y="892" fill="#cbd5e1" font-size="12.5">连续 2 轮盲审未清零 · 同测连挂 2 次 · 资金/权限/库表迁移/主干发布</text>
+  <text x="1105" y="912" fill="#94a3b8" font-size="12">立即执行 <tspan font-family="monospace" fill="#f87171">queue block</tspan> 停机上报，绝不打消耗战或越权修改红线</text>
+
+  <!-- Connector from Reviewer to 3 Gates -->
+  <path d="M 1322 818 L 1322 832 L 276 832 L 276 843" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <path d="M 1322 818 L 1322 832 L 960 832 L 960 843" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)" />
+  <path d="M 1322 818 L 1322 843" fill="none" stroke="#f87171" stroke-width="1.8" marker-end="url(#arrowRed)" />
+
+  <!-- Connector Lane 3 -> Lane 4 -->
+  <line x1="276" y1="932" x2="276" y2="974" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <text x="292" y="962" fill="#94a3b8" font-size="12.5" font-family="monospace">交付数据沉淀至 .local/rsi-metrics.jsonl（14 天窗口 · 按周压缩归档）</text>
+
+  <!-- ==================== LANE 4: 0-TOKEN SELF-EVOLUTION & OPS ==================== -->
+  <rect x="28" y="978" width="1544" height="222" rx="12" fill="#111827" stroke="#14532d" stroke-width="1.5" />
+  <rect x="44" y="990" width="24" height="24" rx="12" fill="#34d399" />
+  <text x="56" y="1007" text-anchor="middle" fill="#0b1020" font-size="13" font-weight="700">4</text>
+  <text x="78" y="1007" fill="#e2e8f0" font-size="16" font-weight="700">0-Token 后台自进化、防膨胀硬预算与定时运维闭环（Crontab 纯本地脚本，不烧 LLM Token）</text>
+
+  <!-- 4.1 Sync -->
+  <rect x="44" y="1026" width="362" height="156" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="60" y="1050" fill="#38bdf8" font-size="14" font-weight="700">4.1 每日基线安全同步</text>
+  <text x="60" y="1072" fill="#cbd5e1" font-size="12.5" font-family="monospace">agent-ops sync</text>
+  <text x="60" y="1095" fill="#cbd5e1" font-size="12.5">• 全量 fetch 工作区所有 Git 仓</text>
+  <text x="60" y="1114" fill="#cbd5e1" font-size="12.5">• 仅对干净默认主分支 --ff-only 快进</text>
+  <text x="60" y="1133" fill="#cbd5e1" font-size="12.5">• 自动跳过脏仓、特性分支与变基中仓</text>
+  <text x="60" y="1160" fill="#94a3b8" font-size="12">日志：.local/git-sync.log（受心跳监控）</text>
+
+  <!-- 4.2 Audit & RSI Apply-L1 -->
+  <rect x="426" y="1026" width="376" height="156" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.3" />
+  <text x="442" y="1050" fill="#34d399" font-size="14" font-weight="700">4.2 定时巡检与 Bounded RSI 自进化</text>
+  <text x="442" y="1072" fill="#cbd5e1" font-size="12.5" font-family="monospace">agent-ops audit --quiet --apply-l1</text>
+  <text x="442" y="1095" fill="#cbd5e1" font-size="12.5">• 聚合：队列 + 额度 + 24h CI + RSI + 健康</text>
+  <text x="442" y="1114" fill="#cbd5e1" font-size="12.5">• 自动消费成熟 L1 提案写入盲审清单</text>
+  <text x="442" y="1133" fill="#cbd5e1" font-size="12.5">• 双重拦截 L2 红区提案，绝不自动改宪章</text>
+  <text x="442" y="1160" fill="#94a3b8" font-size="12">反馈闭环：新清单条目直接反哺下一轮盲审</text>
+
+  <!-- 4.3 Health Anti-Bloat -->
+  <rect x="822" y="1026" width="366" height="156" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.3" />
+  <text x="838" y="1050" fill="#fbbf24" font-size="14" font-weight="700">4.3 防膨胀硬预算与门禁毕业</text>
+  <text x="838" y="1072" fill="#cbd5e1" font-size="12.5" font-family="monospace">agent-ops health --strict</text>
+  <text x="838" y="1095" fill="#cbd5e1" font-size="12.5">• 根 AGENTS.md ≤6KiB · 叠加 ≤32KiB</text>
+  <text x="838" y="1114" fill="#cbd5e1" font-size="12.5">• Claude MEMORY ≤120行 · 清单 ≤30条</text>
+  <text x="838" y="1133" fill="#cbd5e1" font-size="12.5">• 门禁毕业双向销账：防清单交税 &amp; 防退化</text>
+  <text x="838" y="1160" fill="#94a3b8" font-size="12">超 14 天零复发自动标出淘汰（一进一出）</text>
+
+  <!-- 4.4 Signals & Prune -->
+  <rect x="1208" y="1026" width="348" height="156" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.3" />
+  <text x="1224" y="1050" fill="#a78bfa" font-size="14" font-weight="700">4.4 盲区证据包与安全滚动清理</text>
+  <text x="1224" y="1072" fill="#cbd5e1" font-size="12.5" font-family="monospace">signals --write · prune --apply</text>
+  <text x="1224" y="1095" fill="#cbd5e1" font-size="12.5">• 基线漂移 + cron 心跳失联看门狗</text>
+  <text x="1224" y="1114" fill="#cbd5e1" font-size="12.5">• 流式扫描三端日志统计 Skill 打开率</text>
+  <text x="1224" y="1133" fill="#cbd5e1" font-size="12.5">• 清理超期会话日志、截图与已合并 worktree</text>
+  <text x="1224" y="1160" fill="#94a3b8" font-size="12">prune 默认只读 dry-run，显式 --apply 才删</text>
+
+  <!-- Feedback Arrow from 4.2 Audit back up to Lane 3 Reviewer (Self-Evolution Loop) -->
+  <path d="M 614 1026 L 614 960 L 1556 960 L 1556 758 L 1559 758" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="1080" y="954" fill="#34d399" font-size="12" font-weight="600">↻ L1 清单演进持续反哺下一轮 Reviewer 盲审前缀（越用越准，体积恒定）</text>
+
+  <!-- ==================== FOOTER: CORE SECURITY INVARIANTS ==================== -->
+  <rect x="28" y="1216" width="1544" height="54" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+  <text x="48" y="1248" fill="#f8fafc" font-size="13.5" font-weight="700">核心安全不变量：</text>
+  <text x="176" y="1248" fill="#cbd5e1" font-size="13">① 凭据与对话正文零落盘</text>
+  <text x="380" y="1248" fill="#cbd5e1" font-size="13">② 状态文件全程 flock + fsync + atomic replace</text>
+  <text x="724" y="1248" fill="#cbd5e1" font-size="13">③ 路径严格 resolve 防越界与软链逃逸</text>
+  <text x="1028" y="1248" fill="#cbd5e1" font-size="13">④ 写手≠审者异构隔离 · 连续 2 轮未过强制交人工拍板</text>
+</svg>
