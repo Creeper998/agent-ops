@@ -1,0 +1,470 @@
+{
+  "version": "1.0",
+  "updated_at": "",
+  "timezone": "UTC",
+  "active_engines": [
+    "antigravity",
+    "claude",
+    "codex"
+  ],
+  "excluded_engines": [],
+  "thresholds": {
+    "green_min_percent": 25.0,
+    "yellow_min_percent": 10.0
+  },
+  "effort_policy": {
+    "t1_max_effort": "high",
+    "execution_max_effort": "medium",
+    "forbidden_auto_efforts": [
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "explicit_flags_required": true
+  },
+  "t1_high_triggers": [
+    "跨 2 个及以上仓库的方案拆解与契约对齐，或单次拆分 >= 3 个并行 Worker / Task DAG",
+    "高危把关：涉及资金、签名、链规则兼容、权限、数据库结构/迁移、PRE 或生产发布前最终审核",
+    "升级仲裁：子 Worker 复审打回 2 轮未过、同一测试连修 2 次仍挂、或写审两家结论冲突",
+    "疑难排障总攻：根因不明的线上或联调故障，需统筹多条只读排查线综合推理",
+    "规则与授权变更：修改协作规范、路由配置或制定新领域默认授权卡"
+  ],
+  "circuit_breakers": {
+    "max_review_rounds": 2,
+    "max_same_test_retries": 2,
+    "worker_timeout_minutes": 30,
+    "one_alive_max_concurrent_coders_per_repo": 1
+  },
+  "engines": {
+    "antigravity": {
+      "orca_agent_id": "antigravity",
+      "quota_pool": "gemini",
+      "forbidden_pools": [
+        "claude_and_gpt"
+      ],
+      "tiers": {
+        "flagship": "gemini-4-carbon",
+        "balanced": "gemini-4-neon",
+        "lightweight": "gemini-4-hydrogen"
+      }
+    },
+    "claude": {
+      "orca_agent_id": "claude",
+      "quota_pool": "claude_code",
+      "tiers": {
+        "flagship": "claude-opus-5-5",
+        "balanced": "claude-sonnet-5-5",
+        "lightweight": "claude-haiku-5-5",
+        "review_specialist": "claude-fable-5-2"
+      }
+    },
+    "codex": {
+      "orca_agent_id": "codex",
+      "quota_pool": "codex_pro",
+      "tiers": {
+        "flagship": "gpt-6.3-astra",
+        "balanced": "gpt-6.2-sol",
+        "vision_research": "gpt-6.1-terra",
+        "lightweight": "gpt-6-luna"
+      }
+    }
+  },
+  "task_models": {
+    "T1-high": {
+      "description": "总控编排（关键决策、跨仓拆解、高危把关、升级仲裁）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-opus-5-5",
+          "effort": "high"
+        },
+        "YELLOW": {
+          "model": "claude-opus-5-5",
+          "effort": "medium"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
+        "YELLOW": {
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "high"
+        },
+        "YELLOW": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T1-medium": {
+      "description": "总控编排（日常稳态调度、单仓派活、晨报汇总、Gate 组装）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-opus-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T2": {
+      "description": "核心编码（新功能、跨文件重构、复杂逻辑、疑难修复）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-opus-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T3": {
+      "description": "常规开发（CRUD、单模块修改、组件调整、补单测）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "low"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.2-sol",
+          "effort": "low"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "low"
+        }
+      }
+    },
+    "T4": {
+      "description": "高风险独立复审（资金、签名、权限、库表、并发、跨服务 Diff）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-opus-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T5": {
+      "description": "常规独立复审（>= 50 行一般功能 Diff，不看开发者自查结论）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "low"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T6": {
+      "description": "调研与视觉（跨仓调用链排查、>500 行大文档、前端截图视觉核对）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-sonnet-5-5",
+          "effort": "low"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-carbon",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-neon",
+          "effort": "medium"
+        }
+      }
+    },
+    "T7": {
+      "description": "简单重复与巡检（每日晨报采集、CI 日志初筛、文案、机械改动、批量搜索）",
+      "claude": {
+        "GREEN": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "claude-haiku-5-5",
+          "effort": "low"
+        }
+      },
+      "codex": {
+        "GREEN": {
+          "model": "gpt-6-luna",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gpt-6-luna",
+          "effort": "low"
+        }
+      },
+      "antigravity": {
+        "GREEN": {
+          "model": "gemini-4-hydrogen",
+          "effort": "medium"
+        },
+        "YELLOW": {
+          "model": "gemini-4-hydrogen",
+          "effort": "low"
+        }
+      }
+    }
+  },
+  "combinations": {
+    "all_3": {
+      "label": "① 三家全活",
+      "topology": "3-alive",
+      "alive": [
+        "antigravity",
+        "claude",
+        "codex"
+      ],
+      "roles": {
+        "T1-high": "antigravity",
+        "T1-medium": "antigravity",
+        "T2": "claude",
+        "T3": "claude",
+        "T4": "codex",
+        "T5": "codex",
+        "T6": "antigravity",
+        "T7": "highest_remaining_green"
+      }
+    },
+    "no_claude": {
+      "label": "② 缺 Claude",
+      "topology": "2-alive",
+      "alive": [
+        "antigravity",
+        "codex"
+      ],
+      "roles": {
+        "T1-high": "antigravity",
+        "T1-medium": "antigravity",
+        "T2": "codex",
+        "T3": "codex",
+        "T4": "antigravity",
+        "T5": "antigravity",
+        "T6": "antigravity",
+        "T7": "highest_remaining"
+      }
+    },
+    "no_codex": {
+      "label": "③ 缺 Codex",
+      "topology": "2-alive",
+      "alive": [
+        "antigravity",
+        "claude"
+      ],
+      "roles": {
+        "T1-high": "antigravity",
+        "T1-medium": "antigravity",
+        "T2": "claude",
+        "T3": "claude",
+        "T4": "antigravity",
+        "T5": "antigravity",
+        "T6": "antigravity",
+        "T7": "highest_remaining"
+      }
+    },
+    "no_antigravity": {
+      "label": "④ 缺 Antigravity",
+      "topology": "2-alive",
+      "alive": [
+        "claude",
+        "codex"
+      ],
+      "roles": {
+        "T1-high": "claude",
+        "T1-medium": "claude",
+        "T2": "claude",
+        "T3": "claude",
+        "T4": "codex",
+        "T5": "codex",
+        "T6": "codex",
+        "T7": "highest_remaining"
+      }
+    },
+    "only_codex": {
+      "label": "⑤ 只剩 Codex",
+      "topology": "1-alive",
+      "alive": [
+        "codex"
+      ],
+      "roles": {
+        "T1-high": "codex",
+        "T1-medium": "codex",
+        "T2": "codex",
+        "T3": "codex",
+        "T4": "codex",
+        "T5": "codex",
+        "T6": "codex",
+        "T7": "codex"
+      }
+    },
+    "only_claude": {
+      "label": "⑥ 只剩 Claude",
+      "topology": "1-alive",
+      "alive": [
+        "claude"
+      ],
+      "roles": {
+        "T1-high": "claude",
+        "T1-medium": "claude",
+        "T2": "claude",
+        "T3": "claude",
+        "T4": "claude",
+        "T5": "claude",
+        "T6": "claude",
+        "T7": "claude"
+      }
+    },
+    "only_antigravity": {
+      "label": "⑦ 只剩 Antigravity",
+      "topology": "1-alive",
+      "alive": [
+        "antigravity"
+      ],
+      "roles": {
+        "T1-high": "antigravity",
+        "T1-medium": "antigravity",
+        "T2": "antigravity",
+        "T3": "antigravity",
+        "T4": "antigravity",
+        "T5": "antigravity",
+        "T6": "antigravity",
+        "T7": "antigravity"
+      }
+    }
+  },
+  "pilot_repos": [],
+  "automations_defaults": {
+    "morning_audit_time": "09:00",
+    "timezone": "UTC",
+    "create_disabled_first": true
+  }
+}

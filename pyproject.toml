@@ -1,0 +1,19 @@
+[project]
+name = "agent-ops"
+version = "0.1.0"
+description = "Personal multi-agent quota routing, Bounded RSI telemetry, and workspace anti-bloat toolkit"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+agent-ops = "agent_ops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_ops = [
+    "config/*.json",
+    "config/prompts/*.md",
+    "config/prompts/skills/*/*.md",
+]

@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Executable entry point for agent-ops CLI (zero external dependencies)."""
+
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 11):
+    ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+    sys.stderr.write(
+        f"agent-ops requires Python >= 3.11 (current: {ver} at {sys.executable}).\n"
+        "Tip: install via `uv tool install .` or ensure Python 3.11+ is first in PATH.\n"
+    )
+    raise SystemExit(1)
+
+SRC_DIR = Path(__file__).resolve().parents[1] / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from agent_ops.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())
